@@ -1,5 +1,7 @@
 Welcome to the FORR2GL05DU_Leikjaforritun_I_01- wiki!
-1.Game loop allows for efficient rendering and accurate timing regardless of the speed of the device, rendering and code on the same frame,
+#### 1.
+
+Game loop allows for efficient rendering and accurate timing regardless of the speed of the device, rendering and code on the same frame,
 Use the platform’s event loop:
 
 It’s simple. You don’t have to worry about writing and optimizing the core loop of the game.
@@ -8,7 +10,7 @@ It plays nice with the platform. You don’t have to worry about explicitly givi
 
 You lose control over timing. The platform will call your code as it sees fit. If that’s not as frequently or as smoothly as you’d like, too bad. Worse, most application event loops weren’t designed with games in mind and usually are slow and choppy.
 
-2.Software-dev env to build videogames, the core functionality includes renderer for 2D or 3D graphics,physics engine or collision detection,sound,scripting,animation,AI,networking,streaming,mm,threading etcetera..
+#### 2.Software-dev env to build videogames, the core functionality includes renderer for 2D or 3D graphics,physics engine or collision detection,sound,scripting,animation,AI,networking,streaming,mm,threading etcetera..
 Compare unity vs godot:
 Godot:
 -It is open-source (truly free with no fees or royalties owed), the engine's source code is fully editable and accessible, which also allows you to add what ever changes to the engine you want, including adding ANY new Library, DLL or API.
@@ -17,7 +19,7 @@ Unity:
 -It doesn't handle 2D and 3D as well as Unity does. Also it doesn't seem to have the same capabilities of mixing 2D and 3D elements in the same 'scene'.
 -Godot is a lot harder to set up and to use than Unity. Games made with Godot in 2018 commonly seem very basic and low quality, suggesting that although good-looking games can be made with Godot, it is hard to set it all up. Unity does a lot of that work for you. For example, Unity automatically imports PNG's, FBX's, OBJ's, MP3's, etc. Godot uses plug-ins to add basic features like that, similar to the way Blender3D works. So you'd have to add a PNG plug-in to import PNG's for example.
 
-3.Collision detection is the computational problem of detecting the intersection of two or more objects.
+#### 3.Collision detection is the computational problem of detecting the intersection of two or more objects.
  It's an important part of many games. It's there in Pacman, in Pong, and it's in Quake 3. Collision detection can be used for physics, for restricting movement, for determining whether a weapon or bad guy affects a player, etc. Collision detection methods vary depending on what's required, but there are some general principles that are useful for many types of games.
 Basically collision detection is a system of determining whether two objects collide. If there are more than two objects, then you can consider pairs of objects individually. What constitutes an "object" varies with implementations.
 The position functions can be anything you want. If an object is moving in a straight line, then you have a linear equation. If you have acceleration, such as gravity, then you might have a quadratic or cubic equation, etc.
