@@ -101,11 +101,12 @@ Unity Code Collision:
 
 #### 5. Hvað er e. game object og hvernig tengist það e. components í e. Inspector? (1%) 
 
-      Útskýring á bakvið game objecta eru hlutir sem að eru settir inní umhverfinu þeir geta verið allt til eins og 
-       ljós,camera,special effectar, primitive objectar(Kúlur,Kassar etc.)
-	Componentar eru settir í gameobjecta til þess að bæta við hegðun(functionality) sem eru scriptur
-	,colliderar sem skynjar umhverfið með physics eða hljóð til þess að spila þegar eitthver triggerar(snertir) 
-       colliderinn með því að haka við is trigger á collider og miklu meira...!
+      Útskýring á bakvið game objecta eru hlutir sem að eru settir 
+      inní umhverfinu þeir geta verið allt til eins og 
+      ljós,camera,special effectar, primitive objectar(Kúlur,Kassar etc.)
+      Componentar eru settir í gameobjecta til þess að bæta við hegðun(functionality) sem eru scriptur
+      ,colliderar sem skynjar umhverfið með physics eða hljóð til þess að spila þegar eitthver triggerar(snertir) 
+      colliderinn með því að haka við is trigger á collider og miklu meira...!
 
 #### 6. Hvað er líkt og ólíkt með game object og prefab? (0.5%) 
        Það er hægt að hugsa um prefab eins og klasa eða blueprint af objecti sem er hægt að draga í unity umhverfinu svo 
