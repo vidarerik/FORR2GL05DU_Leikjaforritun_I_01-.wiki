@@ -95,8 +95,9 @@ Unity Code Collision:
 
 #### 4. Hvað er e. asset? Nefndu algengar tegundir (0.5%) 
 
-	Asset eru hlutir,scriptur,ljós og fl sem eru hægt að sækja á netinu það sem aðrir hafa búið til fyrir
-	okkur sem nota unity, þau geta annað hvort verið verslað með peningum eða frítt.
+	Asset eru hlutir,scriptur,ljós og fl sem eru hægt að sækja á netinu það sem aðrir hafa 
+        búið til fyrir okkur eða þú sjálfur sem nota unity, 
+        þau geta annað hvort verið verslað með peningum eða frítt.
 
 #### 5. Hvað er e. game object og hvernig tengist það e. components í e. Inspector? (1%) 
 
