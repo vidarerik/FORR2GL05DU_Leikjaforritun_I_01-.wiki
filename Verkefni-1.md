@@ -68,18 +68,31 @@ public class UpdateAndFixedUpdate : MonoBehaviour
 }
 ```
 #### 2. Hvað er leikjavél? Berðu saman tvær leikjavélar, t.d. Unity og Unreal (1%)
+
 Leikjavél er umhverfi sem er hannað af mörgu fólki til þess að auðvelda búa til 3D/2D leiki eða sýndarveruleika fyrir menntun eða annað slíkt. Það hefur margt að bjóða eins og graphics,physics engine,collision detection,sound,scripting,animation,AI,networking,streaming,mm,threading etcetera.. svo það þurfi ekki að "reinventa the wheel".
 
 Aðrir gera sitt einstakt engine eða modda önnur engine fyrir sínar eigin þarfir eitt gott dæmi er RE Engine.
 RE Engine er leikjavél þróuð af Capcom. Upphaflega byggð fyrir Resident Evil 7, það hefur síðan birst í Devil May Cry 5 og Resident Evil 2 endurgerð. RE Engine inniheldur ýmsar nýjar grafísku og flutningsaðferðir eins og Subsurface Scatters (skyggniaðferð sem notuð er til að framleiða mjög raunhæf húð), photorealistic render og raunveruleg skygging. Characterar, föt og hlutir eru skönnuð með því að nota 3D myndir.
 
+Bera sama unity og unreal engine:
 
+* Unity notar skriftu tungumál eins og UnityScript og C# meðan Unreal notar C++, og skriftu eins og Lu
+* Unreal inniheldur Blueprints en í Unity þarftu að fá eign eins og PlayMaker til að gera hluti án kóða.
+* Unreal veitir fullan kóða án endurgjalds. Unity gefur nokkrar open source en leikjavél þarf greitt leyfi (ekki ódýrt).
+* Unreal er ókeypis fyrirfram og vill aðeins 5% af ársfjórðungslegum tekjum ef það fer yfir $3000. Unity gefur ókeypis leyfi en ef þú vilt taka meira alvara þarf að borga.
+* Hingað til er Unreal stöðugra á hugbúnaðarplötum(playstation,xbox etc) en Unity, Unity er auðveldara að þróa fyrir farsíma.
+* Unity er þægilegt að læra og það er auðvelt að kafa rétt inn. Unreal er svolítið brött námslína.
+* Unity buildar hraðar en Unreal Engine.
 
 #### 3.Útskýrðu hvernig árekstur (e. collision detection) gæti verið útfærður í leik meðsýnidæmi (kóði, skýringamynd, stærðfræði osfrv.). (1%)
-Collision detection is the computational problem of detecting the intersection of two or more objects.
+
+Collision detection er aðferð fyrir tölvuna til þess að greina hvort að tveir eða fleirri hlutir hafa snert hvort annað eða klesst.
  It's an important part of many games. It's there in Pacman, in Pong, and it's in Quake 3. Collision detection can be used for physics, for restricting movement, for determining whether a weapon or bad guy affects a player, etc. Collision detection methods vary depending on what's required, but there are some general principles that are useful for many types of games.
-Basically collision detection is a system of determining whether two objects collide. If there are more than two objects, then you can consider pairs of objects individually. What constitutes an "object" varies with implementations.
-The position functions can be anything you want. If an object is moving in a straight line, then you have a linear equation. If you have acceleration, such as gravity, then you might have a quadratic or cubic equation, etc.
+
+Í grundvallaratriðum collision detection er kerfi til að ákvarða hvort tveir hlutir rekast á hvort annað(e. collide).
+
+Í leikjum þínum verður þú oft að finna árekstra milli hluta. Þetta getur tengst NPC eða hlutum sem þú munt safna eða hafa samskipti við. Í þessu skyni er hægt að nota colliders. Það eru nokkrar tegundir af colliders sem notuð eru (til dæmis isTrigger) og hluturinn sem þú vilt uppgötva áreksturinn (t.d. spilar ákveðið audio þegar snert er invisible collider).
+
 Math:
 Example:
 We have two circles, with centers (x1,y1), (x2,y2) and radii r1, r2. The radii remain constant, but the first circle moves (2, 7) in one second, and the other moves (-1, 2) in one second. The question is, will they collide in that second?
@@ -140,18 +153,21 @@ void draw() {
 }
 </script>
 <canvas> </canvas>
-Unity Code Collision:
+
+#### Unity Code Collision:
+```unity
 // called when the cube hits the floor
     void OnCollisionEnter2D(Collision2D col)
     {
         Debug.Log("OnCollisionEnter2D");
     }
- 
+```
+ ![](https://koenig-media.raywenderlich.com/uploads/2012/06/7_forces_ratio.jpg)
 
 #### 4. Hvað er e. asset? Nefndu algengar tegundir (0.5%) 
 
 	Asset eru hlutir,scriptur,ljós og fl sem eru hægt að sækja á netinu það sem aðrir hafa 
-        búið til fyrir okkur eða þú sjálfur sem nota unity, 
+        búið til fyrir okkur eða þú sjálfur í því leikja umhverfi sem er notað, 
         þau geta annað hvort verið verslað með peningum eða fengið frítt.
 
 #### 5. Hvað er e. game object og hvernig tengist það e. components í e. Inspector? (1%) 
@@ -211,3 +227,4 @@ Unity Code Collision:
      Inspector tab sérðu upplýsingar um þann hlut sem er valdur(e. highlighted) það er hægt að sjá hvað hann heitir, hvar 
      hann er staðsetur, hvernig hann er snúinn og hvað hann er stór . Einnig eru fleirri components sem er hægt að bæta 
      við eins og rigidbody,scriptur,renderar og mikið meira.
+![Grín](http://johnstejskal.com/wp/wp-content/uploads/2015/05/StuckInFloor_feature.png)
