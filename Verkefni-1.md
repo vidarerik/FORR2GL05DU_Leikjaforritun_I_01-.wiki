@@ -1,24 +1,79 @@
-Welcome to the FORR2GL05DU_Leikjaforritun_I_01- wiki!
+# FORR2GL05DU_Leikjaforritun_I_01- Verkefni_1
+
 #### 1.Útskýrðu e. GameLoop í leikjagerð og í Unity. (1%)
+Gameloop gerir kleift fyrir skilvirkni flutning og nákvæma tímasetningu, óháð hraða tækisins, flutning og kóða á sama ramma.
+Það virkar eins og while,for eða önnur loop í önnur forrit mál nema þau eru unnin sérstaklega til að vinna með römmum ,Það mætti segja loops on steroids.
+Það þarf ekki að hafa áhyggjur á að skrifa og fínstilla kjarna lykkju leiksins.
 
-Game loop allows for efficient rendering and accurate timing regardless of the speed of the device, rendering and code on the same frame,
-Use the platform’s event loop:
+Hérna eru nokkur dæmi hvernig GameLoop virka í Unity:
 
-It’s simple. You don’t have to worry about writing and optimizing the core loop of the game.
+#### LateUpdate: 
+LateUpdate er kallað einu sinni á ramma, eftir að Update er lokið. Allir útreikningar sem eru gerðar í Update verða lokið þegar LateUpdate hefst. Algeng notkun fyrir LateUpdate væri eftirfarandi þriðji maður(e. Third-person) myndavél. Ef þú lætur persónu þína færa sig og síðan inn í Update getur þú framkvæmt allar hreyfingar í LateUpdate. Þetta  tryggir að persónan hafi hreyft sig áður en myndavélin fylgir stöðu sinni.
+```unity
+using UnityEngine;
+using System.Collections;
 
-It plays nice with the platform. You don’t have to worry about explicitly giving the host time to process its own events, caching events, or otherwise managing the impedance mismatch between the platform’s input model and yours.
+public class ExampleClass : MonoBehaviour
+{
+    void LateUpdate()
+    {
+        transform.Translate(0, Time.deltaTime, 0);
+    }
+}
+```
 
-You lose control over timing. The platform will call your code as it sees fit. If that’s not as frequently or as smoothly as you’d like, too bad. Worse, most application event loops weren’t designed with games in mind and usually are slow and choppy.
+#### Update: 
+Update() er kallað einu sinni á ramma. Það er aðal fyrir rammauppfærslur.
 
+Update() er kallað á hverjum ramma, óháð tíma liðnum frá síðustu ramma
+Gott fyrir hreyfingu, InputControl o.fl. (mest af þeim tíma sem þú notar Update)
+
+Venjulega er notað Time.DeltaTime til að taka mið af tíma (td fyrir GameObject Hreyfingar)
+
+```unity
+using UnityEngine;
+using System.Collections;
+
+public class ExampleClass : MonoBehaviour
+ void Update()
+    {
+        update += Time.deltaTime;
+        if (update > 1.0f)
+        {
+            update = 0.0f;
+            Debug.Log("Update");
+        }
+    }
+
+```
+#### FixedUpdate:
+FixedUpdate er kölluð oftar en Update. Hægt er að kalla á það mörgum sinnum á ramma, allir útreikningar og uppfærslur á eðlisfræði eiga sér stað strax eftir FixedUpdate. Þegar þú notar hreyfiaðgerðir innan FixedUpdate þarftu ekki að margfalda gildin þínar með Time.deltaTime. Þetta er vegna þess að FixedUpdate er kallað á traustann tímamælir, óháð rammanum.
+
+```unity
+using UnityEngine;
+using System.Collections;
+
+public class UpdateAndFixedUpdate : MonoBehaviour
+{
+    void FixedUpdate ()
+    {
+        Debug.Log("FixedUpdate time :" + Time.deltaTime);
+    }
+    
+    
+    void Update ()
+    {
+        Debug.Log("Update time :" + Time.deltaTime);
+    }
+}
+```
 #### 2. Hvað er leikjavél? Berðu saman tvær leikjavélar, t.d. Unity og Unreal (1%)
-Software-dev env to build videogames, the core functionality includes renderer for 2D or 3D graphics,physics engine or collision detection,sound,scripting,animation,AI,networking,streaming,mm,threading etcetera..
-Compare unity vs godot:
-Godot:
--It is open-source (truly free with no fees or royalties owed), the engine's source code is fully editable and accessible, which also allows you to add what ever changes to the engine you want, including adding ANY new Library, DLL or API.
--If C# or unity script look intimidating, GD script might help you since it’s closer to Python.
-Unity:
--It doesn't handle 2D and 3D as well as Unity does. Also it doesn't seem to have the same capabilities of mixing 2D and 3D elements in the same 'scene'.
--Godot is a lot harder to set up and to use than Unity. Games made with Godot in 2018 commonly seem very basic and low quality, suggesting that although good-looking games can be made with Godot, it is hard to set it all up. Unity does a lot of that work for you. For example, Unity automatically imports PNG's, FBX's, OBJ's, MP3's, etc. Godot uses plug-ins to add basic features like that, similar to the way Blender3D works. So you'd have to add a PNG plug-in to import PNG's for example.
+Leikjavél er umhverfi sem er hannað af mörgu fólki til þess að auðvelda búa til 3D/2D leiki eða sýndarveruleika fyrir menntun eða annað slíkt. Það hefur margt að bjóða eins og graphics,physics engine,collision detection,sound,scripting,animation,AI,networking,streaming,mm,threading etcetera.. svo það þurfi ekki að "reinventa the wheel".
+
+Aðrir gera sitt einstakt engine eða modda önnur engine fyrir sínar eigin þarfir eitt gott dæmi er RE Engine.
+RE Engine er leikjavél þróuð af Capcom. Upphaflega byggð fyrir Resident Evil 7, það hefur síðan birst í Devil May Cry 5 og Resident Evil 2 endurgerð. RE Engine inniheldur ýmsar nýjar grafísku og flutningsaðferðir eins og Subsurface Scatters (skyggniaðferð sem notuð er til að framleiða mjög raunhæf húð), photorealistic render og raunveruleg skygging. Characterar, föt og hlutir eru skönnuð með því að nota 3D myndir.
+
+
 
 #### 3.Útskýrðu hvernig árekstur (e. collision detection) gæti verið útfærður í leik meðsýnidæmi (kóði, skýringamynd, stærðfræði osfrv.). (1%)
 Collision detection is the computational problem of detecting the intersection of two or more objects.
@@ -97,7 +152,7 @@ Unity Code Collision:
 
 	Asset eru hlutir,scriptur,ljós og fl sem eru hægt að sækja á netinu það sem aðrir hafa 
         búið til fyrir okkur eða þú sjálfur sem nota unity, 
-        þau geta annað hvort verið verslað með peningum eða frítt.
+        þau geta annað hvort verið verslað með peningum eða fengið frítt.
 
 #### 5. Hvað er e. game object og hvernig tengist það e. components í e. Inspector? (1%) 
 
@@ -112,39 +167,47 @@ Unity Code Collision:
        Það er hægt að hugsa um prefab eins og klasa eða blueprint af objecti sem er hægt að draga í unity umhverfinu svo 
        það sé hægt að nota marga af sama hlutinum. Svo er það svo þægilegt ef það er modify einn hlut erfa (inherita) 
        hinir hlutirnir þann hlut sem var breyttur.
+
 #### 7. Hvert er samband þríhyrnings og e. mesh í 3D umhverfi? (0.5%) 
      Það er notað þrihyrninga vegna þess tölvan renderar hluti á skjáinn þannig með að nota aðferð sem kallast Triangle 
      Rasterization. Allir þrívíddarhlutir það sem við sjáum á skjáinn eru búnir til af pinku litlum rúmfræðilegum hlutum 
      sem eru kallaðir frumstæður. Þríhyrningar,Quadrilateral, n-gons etc. Eru dæmi um frumstæður. Það er einblínt á 
-     þríhyrninga ástæðan fyrir því er að allir hlutir geta verið skiptir í þríhynringa en þríhyrningar geta ekki verið 
-     skiptir í annað en þríhyrninga.Útaf þessu, að teikna þríhyrninga er mun auðveldara heldur en að teikna polygona.
+     þríhyrninga, ástæðan fyrir því er að allir hlutir geta verið skiptir í þríhynringa en þríhyrningar geta ekki verið 
+     skiptir í annað en þríhyrninga. Útaf þessu, að teikna þríhyrninga er mun auðveldara heldur en að teikna polygona.
      Það er ástæðan fyrir því að þríhyrningar eru svo mikið notaðir í tölvu graffík.
+
 #### 8. Hvað er tags og layers? (0.5%) 
-	Tags er notað til þess að aðrir hlutir geta fundið aðra hluti eða interacta við þá.
+     Tags er notað til þess að aðrir hlutir geta fundið aðra hluti eða interacta við þá.
      Það er líka mjög hentugt að nota tags til þess að triggera collidera þeir finna út hvort að player sé að klessa á 
-     t.d. enemy,hlut eða safngrip(collectables),
+     t.d. enemy,hlut eða safngrip(collectables), tags eru mikið notaðir í scripting.
      Layers geta verið notaðir til þess að einangra hluti eins og að setja hlut á layer og láta cameruna ekki sjá þann 
-     layer geturu stjórnað því auðveldlega. Svo er það líka hentugt til að stjórna ljós á ákveðnum hlutum.
+     layer þannig geturu stjórnað því auðveldlega. Svo er það líka hentugt til að stjórna ljós á ákveðnum hlutum.
+
 #### 9. Útskýrðu stuttlega hlutverk eftirfarandi glugga/svæði í Unity: (1%) 
 #### a) Scene view
-	Í þessum glugga er hægt að draga hluti í frá project tab,
-	Hérna sérðu visually hvar hlutir eru staðsettir í umhverfinu
-	Nota músina til þess að færa,stækka,minnka hluti og zooma inn og út.
-       Einnig er það til að ferðast(e.navigate) með því að hlada niður hægri músa takkann og nota „wasd“ takkana á 
+
+       Í þessum glugga er hægt að draga hluti í frá project tab,
+       Hérna sérðu sjónrænt hvar hlutir eru staðsettir í umhverfinu.
+       Það er notað músina til þess að færa,stækka,minnka hluti og zooma inn og út.
+       Einnig er það til að ferðast(e.navigate) með því að halda niður hægri músa takkann og nota „wasd“ takkana á 
        lyklaborðinu eins og að stýra fljúgandi player.
+
 #### b) Game view 
-	Game view glugginn er notaður til að sjá hvernig leikurinn spilar eða í öðrum testa leikinn.
-	Þegar það er ýtt á play takkann sem er staðsettur sirka í miðjunni verður skjárinn aðeins grárri á
-      Litinn sem á að láta vita að það það sé í play mode sem þýðir að þú ert að prufa leikinn og allar breytingar sem eru 
+      Game view glugginn er notaður til að sjá hvernig leikurinn spilar eða í öðrum play testa leikinn.
+      Þegar það er ýtt á play takkann sem er staðsettur sirka í miðjunni verður skjárinn aðeins grárri á
+      litinn sem á að láta vita að það það sé í play mode sem þýðir að þú ert að prufa leikinn og allar breytingar sem eru 
       gerðar verða ekki vistaðar þegar hætt er í play mode.
+
 #### c) Project 
-      Project tab inniheldur skjöl sem eiga innihalda öll game object þau eru meðal annars: 
-      Documents,Examples,Images,Prefabs,Scenes,Scripts og fl ef óskað er eftir.
+      Project svæði inniheldur skjöl sem eiga innihalda öll game object þau eru meðal annars: 
+      **Documents,Examples,Images,Prefabs,Scenes,Scripts** og fl ef óskað er eftir.
+
 #### d) Hierarchy
-     Heirarchy tab inniheldur gameobject sem eru þegar í umhverfinu þeir eru raðaðir í listum eða foreldra tré. Gameobject 
-     sem er inní annað gameobjecti er talið sem krakki hans sem þýðir að ef það er breytt hann 
-     eitthvað(Transform,rotate,scale) hefur það áhrif á krakkann líka.
+     Heirarchy tab inniheldur gameobject sem eru þegar í umhverfinu þeir eru raðaðir í stigveldum eða foreldra tré.  
+     Gameobject sem er inní annað gameobjecti er talið sem krakki hans sem þýðir að ef það er breytt hann 
+     eitthvað(Transform,rotate,scale) hefur það áhrif á krakkann(og barnabarn o.s.frv) líka.
+
 #### e) Inspector
-     Inspector tab sérðu upplýsingar um þann hlut sem er valdur(highlighted) það er hægt að sjá hvað hann heitir, hvar 
+     Inspector tab sérðu upplýsingar um þann hlut sem er valdur(e. highlighted) það er hægt að sjá hvað hann heitir, hvar 
      hann er staðsetur, hvernig hann er snúinn og hvað hann er stór . Einnig eru fleirri components sem er hægt að bæta 
-     við eins og rigidbody,scriptur,renderar og fl.
+     við eins og rigidbody,scriptur,renderar og mikið meira.
